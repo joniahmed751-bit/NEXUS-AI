@@ -45,7 +45,7 @@ footer{text-align:center;color:#7188a7;font-size:12px;padding:18px;border-top:1p
   <div class="messages" id="messages"><div class="msg bot">Hello! I am NEXUS. 👋<br>I'm ready to chat. This is demo mode until an AI API is connected.</div></div>
   <form class="composer" id="chatForm"><input id="prompt" autocomplete="off" placeholder="Ask NEXUS anything..." aria-label="Message"><button id="send" type="submit">SEND ➤</button></form>
   <div class="actions"><button type="button" id="voice">🎙 Voice input</button><button type="button" id="speak">🔊 Read last reply</button><button type="button" id="clear">Clear chat</button></div>
-  <p class="note" id="voiceNote">Demo mode: chat replies are sample responses. Connect your own AI API through a secure backend to enable real AI answers. Voice input depends on browser support.</p>
+  <p class="note" id="voiceNote">Connected to the NEXUS AI server. Voice input depends on browser support.</p>
 </section>
 </main>
 <footer>NEXUS — THE FUTURE STARTS HERE</footer>
@@ -54,7 +54,36 @@ const form=document.getElementById('chatForm'),input=document.getElementById('pr
 let lastReply="Hello! I am NEXUS. Ask me something.";
 function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
 function replyFor(text){const t=text.toLowerCase();if(/hello|hi|hey|salam/.test(t))return "Hello! Great to meet you. What would you like to explore today?";if(/who are you|your name/.test(t))return "I'm NEXUS, your futuristic AI interface. I'm currently running in demo mode.";if(/html|css|javascript|website|code/.test(t))return "That sounds like a cool project! Tell me what you want to build, and I can help you plan the HTML, CSS, and JavaScript.";if(/thank/.test(t))return "You're welcome! Keep creating amazing things. ✨";return "Interesting question! I'm in demo mode right now, so I can't generate a real AI answer yet. Connect an AI API through a secure server to unlock full conversations."}
-form.addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;add(text,'user');input.value='';const wait=add('NEXUS is thinking...','bot');setTimeout(()=>{wait.remove();lastReply=replyFor(text);add(lastReply,'bot')},650)});
+const API_BASE = 'https://nexus-ai-t0qy.onrender.com';
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+  add(text, 'user');
+  input.value = '';
+  const sendButton = document.getElementById('send');
+  sendButton.disabled = true;
+  const wait = add('NEXUS is thinking...', 'bot');
+  try {
+    const response = await fetch(`${API_BASE}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await response.json();
+    wait.remove();
+    lastReply = response.ok ? (data.reply || 'The AI returned an empty response.') :
+      (data.error || 'The AI service could not answer. Please try again.');
+    add(lastReply, 'bot');
+  } catch (error) {
+    wait.remove();
+    lastReply = 'Could not connect to NEXUS server. Please try again.';
+    add(lastReply, 'bot');
+  } finally {
+    sendButton.disabled = false;
+    input.focus();
+  }
+});
 document.getElementById('clear').onclick=()=>{messages.innerHTML='';lastReply='Chat cleared. Start a new conversation!';add(lastReply,'bot')};
 document.getElementById('speak').onclick=()=>{if(!('speechSynthesis'in window)){alert('Text-to-speech is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang='en-US';speechSynthesis.speak(u)};
 document.getElementById('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('voiceNote').textContent='Voice input is not supported in this browser. Try a supported browser.';return}const r=new SR();r.lang='en-US';r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};r.onerror=()=>document.getElementById('voiceNote').textContent='Could not hear clearly. Please try again.';r.start();document.getElementById('voiceNote').textContent='Listening... Speak now.'};
