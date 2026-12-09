@@ -1,92 +1,922 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS — Future AI Interface</title>
+<title>NEXUS AI</title>
+
 <style>
-:root{--blue:#67baff;--cyan:#8be7ff;--bg:#050812;--panel:rgba(10,18,36,.82);--line:rgba(104,181,255,.35);--muted:#9baec8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#10264b 0%,#070d1d 42%,#03050b 100%);color:#f4f8ff;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(90,160,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(90,160,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent)}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);background:#050914cc;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
-.brand{font-weight:900;letter-spacing:5px;font-size:24px;text-shadow:0 0 18px #64baff}.brand span{color:var(--blue)}nav{display:flex;gap:24px}nav a{color:#dceaff;text-decoration:none;font-size:14px}nav a:hover{color:var(--cyan)}
-.status{font-size:12px;color:#8fffc1;border:1px solid #3b966a;border-radius:30px;padding:8px 12px}
-main{max-width:1250px;margin:auto;padding:38px 22px 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;min-height:calc(100vh - 76px)}
-.hero{position:relative;text-align:center}.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(36px,6vw,68px);margin:12px 0 8px;letter-spacing:4px}.hero h1 span{color:var(--blue);text-shadow:0 0 25px #4baaff}.sub{color:#b5c5dc;margin:0 auto 24px;max-width:440px;line-height:1.7}
-.bot-wrap{width:min(100%,520px);margin:0 auto;position:relative;filter:drop-shadow(0 0 24px #2e8fff66)}.bot-wrap img{width:100%;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 0 35px #267eff33}
-.bot-fallback{height:360px;border:1px solid var(--line);border-radius:25px;display:grid;place-items:center;background:radial-gradient(circle,#1e4a80 0%,#0a1831 45%,#050914 75%);position:relative;overflow:hidden}
-.bot-fallback:before,.bot-fallback:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #68caff88;border-radius:50%;box-shadow:0 0 35px #238fff55;animation:spin 12s linear infinite}.bot-fallback:after{width:340px;height:150px;transform:rotate(-25deg);animation:spin 9s linear infinite reverse}
-.robot{font-size:125px;z-index:1;filter:drop-shadow(0 0 24px #6bbdff)}@keyframes spin{to{rotate:360deg}}
-.chat{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 0 45px #217bff20;backdrop-filter:blur(15px)}
-.chat-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}.chat-head strong{font-size:18px}.online{color:#8fffc1;font-size:12px}
-.messages{height:330px;overflow:auto;padding:18px 3px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;border-radius:15px;line-height:1.5;font-size:14px;white-space:pre-wrap}.bot{align-self:flex-start;background:#102746;border:1px solid #2d6eaa}.user{align-self:flex-end;background:#174d80;border:1px solid #4daaff}
-.composer{display:flex;gap:8px}.composer input{flex:1;min-width:0;background:#050b17;border:1px solid var(--line);border-radius:13px;padding:14px;color:white;outline:none}.composer input:focus{border-color:var(--blue);box-shadow:0 0 12px #4baaff55}
-button{border:1px solid #68baff;background:linear-gradient(135deg,#174b80,#10213d);color:white;border-radius:13px;padding:0 16px;cursor:pointer;font-weight:700}button:hover{box-shadow:0 0 18px #4baaff88}button:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.actions button{padding:10px 13px;font-size:12px}
-.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}.features{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.feature{border:1px solid var(--line);border-radius:30px;padding:9px 13px;color:#cfe6ff;font-size:12px;background:#08152a}
-footer{text-align:center;color:#7188a7;font-size:12px;padding:18px;border-top:1px solid #1b3452}
-@media(max-width:850px){main{grid-template-columns:1fr;padding-top:25px;gap:24px}.hero{order:0}.chat{order:1}nav{display:none}.bot-wrap{max-width:420px}.messages{height:260px}}
+:root{
+  --bg:#080d16;
+  --panel:#101722;
+  --panel2:#192331;
+  --line:#263548;
+  --blue:#67baff;
+  --text:#edf4ff;
+  --muted:#91a1b6;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,system-ui,sans-serif;
+ height:100dvh;
+ overflow:hidden;
+}
+
+.app{
+ display:flex;
+ height:100dvh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+ width:260px;
+ background:#0c121d;
+ border-right:1px solid var(--line);
+ padding:16px;
+ display:flex;
+ flex-direction:column;
+ flex-shrink:0;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:4px;
+ margin:8px 5px 25px;
+}
+
+.logo span{color:var(--blue)}
+
+.new-chat{
+ width:100%;
+ padding:13px;
+ background:#19283b;
+ border:1px solid var(--line);
+ color:white;
+ border-radius:12px;
+ text-align:left;
+ font-size:14px;
+ cursor:pointer;
+}
+
+.side-title{
+ color:var(--muted);
+ font-size:12px;
+ margin:28px 5px 12px;
+}
+
+.history{
+ flex:1;
+ overflow:auto;
+}
+
+.history-item{
+ padding:12px;
+ font-size:13px;
+ border-radius:9px;
+ color:#c4d2e5;
+ cursor:pointer;
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+}
+
+.history-item:hover{
+ background:#1b2939;
+}
+
+.profile{
+ border-top:1px solid var(--line);
+ padding:15px 5px 5px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:13px;
+}
+
+.avatar{
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ background:#194879;
+ display:grid;
+ place-items:center;
+}
+
+/* MAIN */
+
+.main{
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+ position:relative;
+}
+
+.topbar{
+ height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 22px;
+ border-bottom:1px solid var(--line);
+ background:#0b111c;
+ flex-shrink:0;
+}
+
+.topbar strong{
+ font-size:17px;
+}
+
+.status{
+ color:#82e9ae;
+ font-size:12px;
+}
+
+/* CHAT AREA */
+
+.chat-area{
+ flex:1;
+ overflow-y:auto;
+ padding:30px 18px 150px;
+ scroll-behavior:smooth;
+}
+
+.chat-content{
+ width:100%;
+ max-width:780px;
+ margin:auto;
+}
+
+.welcome{
+ min-height:55vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+
+.welcome-logo{
+ font-size:52px;
+ color:var(--blue);
+ text-shadow:0 0 30px #358fff;
+}
+
+.welcome h1{
+ font-size:30px;
+ margin:15px 0 8px;
+}
+
+.welcome p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+}
+
+.suggestions{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ margin-top:20px;
+}
+
+.suggestion{
+ background:#111d2c;
+ border:1px solid var(--line);
+ color:#d9e8ff;
+ padding:12px 15px;
+ border-radius:12px;
+ cursor:pointer;
+ font-size:13px;
+}
+
+/* MESSAGES */
+
+.message{
+ display:flex;
+ gap:12px;
+ margin:25px 0;
+ align-items:flex-start;
+}
+
+.message.user{
+ justify-content:flex-end;
+}
+
+.message-content{
+ max-width:85%;
+ line-height:1.75;
+ font-size:15px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.user .message-content{
+ background:#193b5e;
+ border:1px solid #315e86;
+ padding:12px 17px;
+ border-radius:19px;
+}
+
+.bot .message-content{
+ padding:5px 2px;
+}
+
+.message-icon{
+ width:32px;
+ height:32px;
+ border-radius:50%;
+ background:#173958;
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+ color:var(--blue);
+}
+
+.user .message-icon{display:none}
+
+/* CODE */
+
+.code-box{
+ background:#080e18;
+ border:1px solid #34475d;
+ border-radius:12px;
+ margin:12px 0;
+ overflow:hidden;
+}
+
+.code-head{
+ padding:10px 13px;
+ background:#182435;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:12px;
+ color:#b8cce4;
+}
+
+.copy-code{
+ background:#263b54;
+ border:1px solid #405b78;
+ color:white;
+ padding:6px 10px;
+ border-radius:7px;
+ cursor:pointer;
+}
+
+.code-box pre{
+ margin:0;
+ padding:15px;
+ overflow-x:auto;
+ color:#a9ddff;
+ font-size:13px;
+ line-height:1.7;
+}
+
+/* COMPOSER */
+
+.composer-area{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:20px 18px 15px;
+ background:linear-gradient(transparent,#080d16 25%);
+}
+
+.composer{
+ max-width:780px;
+ margin:auto;
+ display:flex;
+ align-items:flex-end;
+ gap:10px;
+ background:#151f2d;
+ border:1px solid #40536a;
+ border-radius:19px;
+ padding:10px 12px;
+ box-shadow:0 5px 30px #0008;
+}
+
+.composer:focus-within{
+ border-color:var(--blue);
+ box-shadow:0 0 15px #398fff35;
+}
+
+textarea{
+ flex:1;
+ min-width:0;
+ resize:none;
+ max-height:150px;
+ border:none;
+ outline:none;
+ background:transparent;
+ color:white;
+ font-size:15px;
+ padding:10px 5px;
+ font-family:inherit;
+ line-height:1.5;
+}
+
+textarea::placeholder{color:#8394aa}
+
+.send{
+ width:43px;
+ height:43px;
+ border:0;
+ border-radius:12px;
+ background:#2676bd;
+ color:white;
+ font-size:19px;
+ cursor:pointer;
+ flex-shrink:0;
+}
+
+.send:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.bottom-note{
+ text-align:center;
+ color:#71839a;
+ font-size:11px;
+ margin-top:10px;
+}
+
+.toolbar{
+ max-width:780px;
+ margin:10px auto 0;
+ display:flex;
+ gap:9px;
+}
+
+.tool{
+ background:#131e2c;
+ border:1px solid var(--line);
+ color:#c8d9ee;
+ border-radius:10px;
+ padding:9px 12px;
+ font-size:12px;
+ cursor:pointer;
+}
+
+/* MOBILE */
+
+.menu-btn{
+ display:none;
+ background:transparent;
+ border:0;
+ color:white;
+ font-size:23px;
+ cursor:pointer;
+}
+
+@media(max-width:700px){
+
+ .sidebar{
+  position:fixed;
+  z-index:20;
+  left:-270px;
+  top:0;
+  bottom:0;
+  transition:.25s;
+ }
+
+ .sidebar.open{left:0}
+
+ .menu-btn{display:block}
+
+ .topbar{
+  height:58px;
+  padding:0 14px;
+ }
+
+ .chat-area{
+  padding:20px 15px 160px;
+ }
+
+ .message-content{
+  max-width:90%;
+  font-size:14px;
+ }
+
+ .welcome h1{font-size:25px}
+
+ .composer-area{
+  padding:12px 12px 10px;
+ }
+
+ .toolbar{
+  justify-content:center;
+ }
+
+ .bottom-note{font-size:10px}
+}
+
 </style>
 </head>
+
 <body>
-<header><div class="brand">✧ NEX<span>US</span></div><nav><a href="#">Home</a><a href="#chat">AI Chat</a><a href="#features">Features</a></nav><div class="status">● SYSTEM ONLINE</div></header>
-<main>
-<section class="hero">
-  <div class="eyebrow">NEXT GENERATION INTERFACE</div>
-  <h1>MEET <span>NEXUS</span></h1>
-  <p class="sub">Your futuristic AI companion. Ask a question, explore ideas, and experience a new kind of interface.</p>
-  <div class="bot-wrap">
-    <img src="nexus-bot.png" alt="NEXUS futuristic AI robot">
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+ <div class="logo">✧ NEX<span>US</span></div>
+
+ <button class="new-chat" onclick="newChat()">
+  ＋ New Chat
+ </button>
+
+ <div class="side-title">CHAT HISTORY</div>
+
+ <div class="history" id="history"></div>
+
+ <div class="profile">
+  <div class="avatar">✧</div>
+  <div>
+   <strong>NEXUS AI</strong>
+   <div style="color:#91a1b6;font-size:11px">
+    Personal Assistant
+   </div>
   </div>
-  <div class="features" id="features"><span class="feature">✦ Smart Chat</span><span class="feature">◉ Voice Support</span><span class="feature">⚡ Futuristic UI</span></div>
-</section>
-<section class="chat" id="chat">
-  <div class="chat-head"><strong>✧ NEXUS AI CHAT</strong><span class="online">● Ready</span></div>
-  <div class="messages" id="messages"><div class="msg bot">Hello! I am NEXUS. 👋<br>I'm ready to chat. This is demo mode until an AI API is connected.</div></div>
-  <form class="composer" id="chatForm"><input id="prompt" autocomplete="off" placeholder="Ask NEXUS anything..." aria-label="Message"><button id="send" type="submit">SEND ➤</button></form>
-  <div class="actions"><button type="button" id="voice">🎙 Voice input</button><button type="button" id="speak">🔊 Read last reply</button><button type="button" id="clear">Clear chat</button></div>
-  <p class="note" id="voiceNote">Connected to the NEXUS AI server. Voice input depends on browser support.</p>
-</section>
+ </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+ <div class="topbar">
+
+  <div style="display:flex;align-items:center;gap:12px">
+   <button class="menu-btn" onclick="toggleMenu()">☰</button>
+   <strong>NEXUS AI</strong>
+  </div>
+
+  <div class="status">● ONLINE</div>
+
+ </div>
+
+ <!-- CHAT -->
+
+ <div class="chat-area" id="chatArea">
+
+  <div class="chat-content" id="messages">
+
+   <div class="welcome" id="welcome">
+
+    <div class="welcome-logo">✧</div>
+
+    <h1>How can I help you?</h1>
+
+    <p>
+     Welcome to NEXUS AI.<br>
+     Ask anything, create code and explore ideas.
+    </p>
+
+    <div class="suggestions">
+
+     <button class="suggestion"
+      onclick="askSuggestion('Write an HTML website')">
+      💻 Write Code
+     </button>
+
+     <button class="suggestion"
+      onclick="askSuggestion('Explain artificial intelligence')">
+      ✨ Learn AI
+     </button>
+
+     <button class="suggestion"
+      onclick="askSuggestion('Give me a website idea')">
+      🌐 Website Ideas
+     </button>
+
+    </div>
+
+   </div>
+
+  </div>
+
+ </div>
+
+ <!-- INPUT -->
+
+ <div class="composer-area">
+
+  <form class="composer" id="chatForm">
+
+   <textarea
+    id="prompt"
+    rows="1"
+    placeholder="Message NEXUS..."
+    autocomplete="off"
+    required></textarea>
+
+   <button class="send" id="send" type="submit">
+    ➤
+   </button>
+
+  </form>
+
+  <div class="toolbar">
+
+   <button class="tool" id="voice">🎙 Voice</button>
+
+   <button class="tool" id="speak">🔊 Read</button>
+
+   <button class="tool" onclick="newChat()">＋ New Chat</button>
+
+  </div>
+
+  <div class="bottom-note">
+   NEXUS AI can make mistakes. Verify important information.
+  </div>
+
+ </div>
+
 </main>
-<footer>NEXUS — THE FUTURE STARTS HERE</footer>
+</div>
+
 <script>
-const form=document.getElementById('chatForm'),input=document.getElementById('prompt'),messages=document.getElementById('messages');
-let lastReply="Hello! I am NEXUS. Ask me something.";
-function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
-function replyFor(text){const t=text.toLowerCase();if(/hello|hi|hey|salam/.test(t))return "Hello! Great to meet you. What would you like to explore today?";if(/who are you|your name/.test(t))return "I'm NEXUS, your futuristic AI interface. I'm currently running in demo mode.";if(/html|css|javascript|website|code/.test(t))return "That sounds like a cool project! Tell me what you want to build, and I can help you plan the HTML, CSS, and JavaScript.";if(/thank/.test(t))return "You're welcome! Keep creating amazing things. ✨";return "Interesting question! I'm in demo mode right now, so I can't generate a real AI answer yet. Connect an AI API through a secure server to unlock full conversations."}
-const API_BASE = 'https://nexus-ai-t0qy.onrender.com';
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const text = input.value.trim();
-  if (!text) return;
-  add(text, 'user');
-  input.value = '';
-  const sendButton = document.getElementById('send');
-  sendButton.disabled = true;
-  const wait = add('NEXUS is thinking...', 'bot');
-  try {
-    const response = await fetch(`${API_BASE}/api/chat`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text })
-    });
-    const data = await response.json();
-    wait.remove();
-    lastReply = response.ok ? (data.reply || 'The AI returned an empty response.') :
-      (data.error || 'The AI service could not answer. Please try again.');
-    add(lastReply, 'bot');
-  } catch (error) {
-    wait.remove();
-    lastReply = 'Could not connect to NEXUS server. Please try again.';
-    add(lastReply, 'bot');
-  } finally {
-    sendButton.disabled = false;
-    input.focus();
+
+const API_BASE =
+'https://nexus-ai-t0qy.onrender.com';
+
+const form = document.getElementById('chatForm');
+const input = document.getElementById('prompt');
+const messages = document.getElementById('messages');
+const chatArea = document.getElementById('chatArea');
+const send = document.getElementById('send');
+
+let lastReply = '';
+let chatHistory = [];
+let currentChat = [];
+
+function scrollBottom(){
+ chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function hideWelcome(){
+ const welcome = document.getElementById('welcome');
+ if(welcome) welcome.remove();
+}
+
+/* SAFE MESSAGE RENDERING */
+
+function addMessage(text, who){
+
+ hideWelcome();
+
+ const row = document.createElement('div');
+ row.className = 'message ' + who;
+
+ if(who === 'bot'){
+
+  const icon = document.createElement('div');
+  icon.className = 'message-icon';
+  icon.textContent = '✧';
+  row.appendChild(icon);
+
+ }
+
+ const content = document.createElement('div');
+ content.className = 'message-content';
+
+ // Format fenced code blocks safely
+
+ const parts = text.split(/(```[\s\S]*?```)/g);
+
+ parts.forEach(part => {
+
+  if(part.startsWith('```') && part.endsWith('```')){
+
+   const firstLine = part.slice(3).split('\n')[0];
+   const language = firstLine.trim() || 'code';
+
+   const code = part.slice(3 + firstLine.length)
+    .replace(/\n?```$/, '');
+
+   const box = document.createElement('div');
+   box.className = 'code-box';
+
+   const head = document.createElement('div');
+   head.className = 'code-head';
+
+   const label = document.createElement('span');
+   label.textContent = language;
+
+   const copy = document.createElement('button');
+   copy.className = 'copy-code';
+   copy.textContent = 'Copy code';
+
+   copy.onclick = async () => {
+    try{
+     await navigator.clipboard.writeText(code);
+     copy.textContent = 'Copied!';
+     setTimeout(()=>copy.textContent='Copy code',1500);
+    }catch(e){
+     copy.textContent = 'Copy failed';
+    }
+   };
+
+   head.append(label,copy);
+
+   const pre = document.createElement('pre');
+   pre.textContent = code;
+
+   box.append(head,pre);
+   content.appendChild(box);
+
+  }else{
+
+   const span = document.createElement('span');
+   span.textContent = part;
+   content.appendChild(span);
+
   }
+
+ });
+
+ row.appendChild(content);
+ messages.appendChild(row);
+
+ scrollBottom();
+
+ return row;
+}
+
+/* SEND MESSAGE */
+
+async function sendMessage(text){
+
+ if(!text.trim() || send.disabled) return;
+
+ hideWelcome();
+
+ addMessage(text,'user');
+
+ currentChat.push({role:'user',text});
+
+ input.value='';
+ input.style.height='auto';
+
+ send.disabled=true;
+
+ const wait = addMessage('NEXUS is thinking...','bot');
+
+ try{
+
+  const response = await fetch(
+   API_BASE + '/api/chat',
+   {
+    method:'POST',
+    headers:{
+     'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+     message:text
+    })
+   }
+  );
+
+  const data = await response.json();
+
+  wait.remove();
+
+  if(!response.ok){
+   throw new Error(data.error || 'AI service error');
+  }
+
+  lastReply = data.reply ||
+   'The AI returned an empty response.';
+
+  addMessage(lastReply,'bot');
+
+  currentChat.push({
+   role:'assistant',
+   text:lastReply
+  });
+
+  updateHistory(text);
+
+ }catch(error){
+
+  wait.remove();
+
+  lastReply = error.message ||
+   'Could not connect to NEXUS server.';
+
+  addMessage(lastReply,'bot');
+
+ }finally{
+
+  send.disabled=false;
+  input.focus();
+
+ }
+
+}
+
+form.addEventListener('submit',e=>{
+
+ e.preventDefault();
+
+ sendMessage(input.value.trim());
+
 });
-document.getElementById('clear').onclick=()=>{messages.innerHTML='';lastReply='Chat cleared. Start a new conversation!';add(lastReply,'bot')};
-document.getElementById('speak').onclick=()=>{if(!('speechSynthesis'in window)){alert('Text-to-speech is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang='en-US';speechSynthesis.speak(u)};
-document.getElementById('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('voiceNote').textContent='Voice input is not supported in this browser. Try a supported browser.';return}const r=new SR();r.lang='en-US';r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};r.onerror=()=>document.getElementById('voiceNote').textContent='Could not hear clearly. Please try again.';r.start();document.getElementById('voiceNote').textContent='Listening... Speak now.'};
+
+input.addEventListener('keydown',e=>{
+
+ if(e.key==='Enter' && !e.shiftKey){
+
+  e.preventDefault();
+  form.requestSubmit();
+
+ }
+
+});
+
+input.addEventListener('input',()=>{
+
+ input.style.height='auto';
+ input.style.height=Math.min(input.scrollHeight,150)+'px';
+
+});
+
+/* HISTORY */
+
+function updateHistory(text){
+
+ if(currentChat.length===2){
+
+  chatHistory.unshift({
+   title:text.slice(0,35),
+   messages:[...currentChat]
+  });
+
+  renderHistory();
+
+ }
+
+}
+
+function renderHistory(){
+
+ const history=document.getElementById('history');
+ history.innerHTML='';
+
+ chatHistory.forEach((chat,index)=>{
+
+  const item=document.createElement('div');
+  item.className='history-item';
+  item.textContent='💬 '+chat.title;
+
+  item.onclick=()=>loadChat(index);
+
+  history.appendChild(item);
+
+ });
+
+}
+
+function loadChat(index){
+
+ messages.innerHTML='';
+
+ currentChat=[...chatHistory[index].messages];
+
+ currentChat.forEach(message=>{
+
+  addMessage(message.text,
+   message.role==='user'?'user':'bot');
+
+ });
+
+}
+
+/* NEW CHAT */
+
+function newChat(){
+
+ if(currentChat.length){
+
+  if(!chatHistory.some(c=>
+   c.messages===currentChat
+  )){
+
+   chatHistory.unshift({
+    title:currentChat[0]?.text?.slice(0,35)||'New Chat',
+    messages:[...currentChat]
+   });
+
+  }
+
+ }
+
+ currentChat=[];
+ messages.innerHTML='';
+
+ const welcome=document.createElement('div');
+ welcome.className='welcome';
+ welcome.id='welcome';
+
+ welcome.innerHTML=`
+  <div class="welcome-logo">✧</div>
+  <h1>How can I help you?</h1>
+  <p>Welcome to NEXUS AI.<br>
+  Ask anything, create code and explore ideas.</p>
+  <div class="suggestions">
+   <button class="suggestion"
+   onclick="askSuggestion('Write an HTML website')">
+   💻 Write Code</button>
+   <button class="suggestion"
+   onclick="askSuggestion('Give me a website idea')">
+   🌐 Website Ideas</button>
+  </div>
+ `;
+
+ messages.appendChild(welcome);
+
+ renderHistory();
+
+ document.getElementById('sidebar').classList.remove('open');
+
+}
+
+function askSuggestion(text){
+ input.value=text;
+ form.requestSubmit();
+}
+
+/* SIDEBAR */
+
+function toggleMenu(){
+ document.getElementById('sidebar').classList.toggle('open');
+}
+
+/* READ REPLY */
+
+document.getElementById('speak').onclick=()=>{
+
+ if(!lastReply) return;
+
+ if(!('speechSynthesis' in window)) return;
+
+ speechSynthesis.cancel();
+
+ const speech=new SpeechSynthesisUtterance(lastReply);
+ speech.lang='bn-BD';
+
+ speechSynthesis.speak(speech);
+
+};
+
+/* VOICE INPUT */
+
+document.getElementById('voice').onclick=()=>{
+
+ const SR=window.SpeechRecognition||
+ window.webkitSpeechRecognition;
+
+ if(!SR){
+  alert('Voice input is not supported in this browser.');
+  return;
+ }
+
+ const recognition=new SR();
+
+ recognition.lang='bn-BD';
+ recognition.interimResults=false;
+
+ recognition.onresult=e=>{
+
+  input.value=e.results[0][0].transcript;
+  input.focus();
+
+ };
+
+ recognition.onerror=()=>{
+  alert('Could not hear clearly. Please try again.');
+ };
+
+ recognition.start();
+
+};
+
 </script>
+
 </body>
 </html>
